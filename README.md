@@ -9,6 +9,7 @@ digital.hititautosport.com. Plain HTML and CSS, no build step.
   - `wrench-log-mic.png` and `wrench-log.png`
   - `finishflow.png`
   - `garage-know-how.png`
+- `images/circuit-dark.svg`, `circuit-light.svg` and `circuit-orange.svg` are the circuit-board patterns tiled behind the sections.
 - `images/og.png` is the picture that shows when someone texts or posts the link.
 
 ## Deploy on Cloudflare Pages
