@@ -14,9 +14,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111213">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="preload" href="fonts/archivo-black.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -144,8 +143,8 @@
 <section class="app wl">
   <div class="wrap app-grid">
     <div class="shots pair">
-      <div class="device"><img src="images/wrench-log-mic.png" alt="Wrench Log home screen with one large microphone button" width="390" height="844"></div>
-      <div class="device"><img src="images/wrench-log.png" alt="Wrench Log list of repairs" width="390" height="844"></div>
+      <div class="device"><img src="images/wrench-log-mic.webp" loading="lazy" decoding="async" alt="Wrench Log home screen with one large microphone button" width="390" height="844"></div>
+      <div class="device"><img src="images/wrench-log.webp" loading="lazy" decoding="async" alt="Wrench Log list of repairs" width="390" height="844"></div>
     </div>
     <div class="copy">
       <p class="tag">Wrench Log</p>
@@ -164,7 +163,7 @@
 <section class="app ff">
   <div class="wrap app-grid flip">
     <div class="shots">
-      <div class="device"><img src="images/finishflow.png" alt="FinishFlow dashboard with today's jobs, warranty reminders and a low-stock alert" width="390" height="844"></div>
+      <div class="device"><img src="images/finishflow.webp" loading="lazy" decoding="async" alt="FinishFlow dashboard with today's jobs, warranty reminders and a low-stock alert" width="390" height="844"></div>
     </div>
     <div class="copy">
       <p class="tag">FinishFlow</p>
@@ -183,7 +182,7 @@
 <section class="app gkh">
   <div class="wrap app-grid">
     <div class="shots">
-      <div class="device"><img src="images/garage-know-how.png" alt="Garage Know-How walking through a battery voltage test on a no-start" width="390" height="844"></div>
+      <div class="device"><img src="images/garage-know-how.webp" loading="lazy" decoding="async" alt="Garage Know-How walking through a battery voltage test on a no-start" width="390" height="844"></div>
     </div>
     <div class="copy">
       <p class="tag">Garage Know-How</p>
@@ -227,7 +226,7 @@
 
 <section class="about">
   <div class="wrap about-grid">
-    <a class="badge" href="https://hititautosport.com"><img src="images/hia-badge.png" alt="Hit It Autosport" width="480" height="240"></a>
+    <a class="badge" href="https://hititautosport.com"><img src="images/hia-badge.webp" loading="lazy" decoding="async" alt="Hit It Autosport" width="480" height="240"></a>
     <div>
       <h2>A mechanic first.</h2>
       <p>I've spent 14 years in the trade, 12 of them keeping a commercial fleet on the road, and before that I did restoration and fabrication at Petty's Garage. Away from work I race autocross under the Hit It Autosport name.</p>
@@ -241,10 +240,36 @@
 
 <section class="contact" id="contact">
   <svg class="ghost-hex" viewBox="0 0 520 320" aria-hidden="true"><path d="M80 10h360l70 150-70 150H80L10 160z"/><path d="M104 40h312l57 120-57 120H104L47 160z"/><path d="M10 160h-60M510 160h60M260 10v-40M260 310v40M160 10V-20l-25-25M360 310v30l25 25"/></svg>
-  <div class="wrap">
-    <h2>Let's talk about your shop.</h2>
-    <a class="big" href="tel:+13364101861">(336) 410-1861</a>
-    <p>Call or text, or email <a href="mailto:hititautosport@gmail.com">hititautosport@gmail.com</a>. Based in Trinity, NC.</p>
+  <div class="wrap contact-grid">
+    <div class="reach">
+      <h2>Let's talk about your shop.</h2>
+      <a class="big" href="tel:+13364101861">(336) 410-1861</a>
+      <p>Call or text, or email <a href="mailto:hititautosport@gmail.com">hititautosport@gmail.com</a>. Based in Trinity, NC.</p>
+    </div>
+    <form class="lead" id="lead" action="https://formsubmit.co/hititautosport@gmail.com" method="POST">
+      <h3>Rather type it out?</h3>
+      <p class="lead-sub">Send a few details and I'll get back to you within a day.</p>
+      <input type="hidden" name="_subject" value="New lead from digital.hititautosport.com">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://digital.hititautosport.com/#sent">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Shop or business<input name="business" autocomplete="organization"></label>
+      </div>
+      <label>Phone or email<input name="contact" autocomplete="email" required></label>
+      <label>What do you need?
+        <select name="need">
+          <option>A website</option>
+          <option>Branded FinishFlow</option>
+          <option>A custom shop app</option>
+          <option>Not sure yet</option>
+        </select>
+      </label>
+      <label>Tell me a little about it<textarea name="message" rows="4" required></textarea></label>
+      <button class="btn" type="submit">Send it</button>
+      <p class="form-note" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
@@ -255,5 +280,31 @@
   </div>
 </footer>
 
+<script>
+{
+  const f = document.getElementById('lead');
+  const note = f.querySelector('.form-note');
+  const btn = f.querySelector('button');
+  if (location.hash === '#sent') { note.textContent = "Thanks, it's sent. I'll be in touch within a day."; note.className = 'form-note ok'; }
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (f._honey.value) return;
+    btn.disabled = true; btn.textContent = 'Sending...'; note.textContent = ''; note.className = 'form-note';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/hititautosport@gmail.com', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(f)))
+      });
+      const data = await res.json();
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'failed');
+      f.reset(); note.textContent = "Thanks, it's sent. I'll be in touch within a day."; note.className = 'form-note ok';
+      btn.textContent = 'Sent';
+    } catch (err) {
+      note.textContent = "That didn't go through. Call or text (336) 410-1861 instead."; note.className = 'form-note bad';
+      btn.disabled = false; btn.textContent = 'Send it';
+    }
+  });
+}
+</script>
 </body>
 </html>
