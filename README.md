@@ -25,6 +25,6 @@ Framework preset **None**, build command **blank**, output directory **/**.
 3. Once hititautosport.com moves to Cloudflare, Cloudflare adds this record for you.
 
 ## Contact form
-The form on the page sends through FormSubmit (formsubmit.co) to hititautosport@gmail.com. No account needed.
-The very first time someone submits it, FormSubmit emails hititautosport@gmail.com an activation link. Click it once and every submission after that arrives as an email.
-To send leads to a different address, change the email in two places in `index.html`: the form's `action` and the `fetch` line near the bottom.
+The form sends through Web3Forms (web3forms.com) to hititautosport@gmail.com. Free plan: 250 messages a month.
+The access key in `index.html` (hidden `access_key` field) is meant to be public. It only routes messages to your inbox.
+Manage the form, change the email it goes to, or see past messages at app.web3forms.com while signed in as hititautosport@gmail.com.
